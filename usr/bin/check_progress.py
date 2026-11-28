@@ -83,11 +83,11 @@ def check_bashrc_yulia():
 
 def check_qwiklabs_archive():
     try:
-        files = get_sudo_output("ls /home/ludmila").splitlines()
-        for f in files:
-            if "qwiklabs.net.ical.zip" in f.lower():
-                return True
-        return False
+        # Перевіряємо через sudo test -f, без виклику ls взагалі
+        res = subprocess.run(
+            ['sudo', 'test', '-f', '/home/ludmila/qwiklabs.net.ical.zip']
+        )
+        return res.returncode == 0
     except:
         return False
 
