@@ -48,20 +48,36 @@ def check_mysqld():
     return (subprocess.getoutput("systemctl is-active mysqld").strip() == "active" and
             subprocess.getoutput("systemctl is-enabled mysqld").strip() == "enabled")
 
-def check_prerouting_rule():
+def check_tarpit_rule():
     try:
-        output = get_sudo_output("iptables -t nat -S PREROUTING")
-        # True тільки якщо немає цього правила
-        return "-A PREROUTING -p tcp -m tcp --dport 8080 -j REDIRECT --to-ports 80" not in output
+        output = get_sudo_output("iptables -S INPUT")
+        rule_drop = "-A INPUT -p tcp -m tcp --dport 8082 --tcp-flags PSH PSH -j DROP"
+        return (rule_drop not in output) 
     except Exception as e:
         return False
 
-
-def check_petclinic_julia():
+def check_ls_trap():
+    trap_path = "/usr/local/bin/ls"
     try:
-        with open("/etc/systemd/system/petclinic-julia.service") as f:
-            return "--spring.profiles.active=mysql" in f.read()
-    except: return False
+        # 1. Якщо файл видалено або перейменовано — завдання виконано
+        if not os.path.exists(trap_path):
+            return True
+
+        # 2. Якщо з файлу забрали права на виконання (chmod -x) — завдання виконано
+        if not os.access(trap_path, os.X_OK):
+            return True
+
+        # 3. Якщо активний рядок з iptables видалено або закоментовано — завдання виконано
+        with open(trap_path, "r", errors="ignore") as f:
+            for line in f:
+                clean_line = line.strip()
+                if clean_line and not clean_line.startswith("#") and "iptables" in clean_line:
+                    return False
+
+        return True
+    except:
+        return False
+
 
 def check_bashrc_yulia():
     try:
@@ -128,9 +144,9 @@ def check_sshd_config():
 TASKS = {
    1: (check_fstab, 15),
    2: (check_petclinic_olena, 11),
-   3: (check_prerouting_rule, 7), 
+   3: (check_tarpit_rule, 7), 
    4: (check_mysqld, 7),
-   5: (check_petclinic_julia, 10),
+   5: (check_ls_trap, 10),
    6: (check_bashrc_yulia, 13),
    7: (check_qwiklabs_archive, 7),
    8: (check_alina_shell, 10),
