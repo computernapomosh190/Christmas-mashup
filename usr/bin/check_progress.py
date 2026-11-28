@@ -142,16 +142,16 @@ def check_sshd_config():
 
 # --- Словник завдань з відсотками ---
 TASKS = {
-   1: (check_fstab, 15),
+   1: (check_fstab, 12),
    2: (check_petclinic_olena, 11),
-   3: (check_tarpit_rule, 7), 
+   3: (check_tarpit_rule, 10), 
    4: (check_mysqld, 7),
-   5: (check_ls_trap, 10),
-   6: (check_bashrc_yulia, 13),
+   5: (check_ls_trap, 16),
+   6: (check_bashrc_yulia, 8),
    7: (check_qwiklabs_archive, 7),
    8: (check_alina_shell, 10),
-   9: (check_yum_repos, 8),
-   10: (check_sshd_config, 12)
+   9: (check_yum_repos, 7),
+   10: (check_sshd_config, 11)
 }
 SOCK_PATH = "/tmp/myservice.sock"
 
