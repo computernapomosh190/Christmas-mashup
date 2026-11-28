@@ -145,7 +145,7 @@ TASKS = {
    1: (check_fstab, 12),
    2: (check_petclinic_olena, 11),
    3: (check_tarpit_rule, 10), 
-   4: (check_mysqld, 7),
+   4: (check_mysqld, 8),
    5: (check_ls_trap, 16),
    6: (check_bashrc_yulia, 8),
    7: (check_qwiklabs_archive, 7),
